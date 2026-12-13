@@ -1,0 +1,13 @@
+[project]
+name = "cloudsentinel"
+version = "0.1.0"
+description = "Safe AWS misconfiguration detection and opt-in remediation"
+requires-python = ">=3.11"
+dependencies = ["boto3"]
+
+[project.optional-dependencies]
+dev = ["pytest", "moto[ec2,iam,s3]"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
