@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyDetection",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets", "s3:GetBucketPolicy", "s3:GetBucketAcl",
+        "s3:GetPublicAccessBlock", "s3:GetBucketTagging",
+        "iam:ListPolicies", "iam:GetPolicy",
+        "iam:GetPolicyVersion", "ec2:DescribeSecurityGroups",
+        "ec2:DescribeInstances"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
