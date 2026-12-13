@@ -20,9 +20,25 @@ misconfigurations, and remediates only with explicit human approval.
 - Runs with a scoped, least-privilege IAM role. No AdministratorAccess.
 - Uncertain state: report for human review, change nothing.
 
+## Usage
+```bash
+# Read-only dry-run report (all controls, or one of
+# s3-public | iam-permissive | sg-open-admin); --json for structured output
+cloudsentinel --check all
+
+# Opt-in remediation, one named resource at a time (human approval gate)
+cloudsentinel --apply s3-public --resource my-bucket --audit-log audit.jsonl
+cloudsentinel --apply sg-open-admin --resource sg-0123 \
+  --replacement-cidr 203.0.113.0/24 --audit-log audit.jsonl
+```
+IAM findings are draft-only: the report proposes a scoped replacement
+for manual review and the tool never applies IAM changes.
+
 ## Status
-Fresh build started December 2026. Detector 1 (public S3 buckets) is
-implemented read-only with offline unit tests:
-`cloudsentinel --check s3-public` for a dry-run report, `--json` for
-structured findings. Next: validation/prioritisation, the remaining
-detectors, then opt-in remediation with rollback.
+Fresh build started December 2026. All three detectors are implemented
+read-only, with validation/prioritisation/reporting and opt-in
+remediation (snapshot, verify, rollback, audit log) for the S3 and
+security-group controls. 40 offline unit tests pass with fake AWS
+clients; no test needs credentials or network. Next: seed an isolated
+AWS sandbox, run `--check all` for real, and write the 1-page risk
+brief from that output.
