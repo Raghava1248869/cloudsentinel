@@ -7,3 +7,5 @@ __pycache__/
 *.tfstate*
 gitleaks-*.json
 .pytest_cache/
+cloudsentinel-audit.jsonl
+*.egg-info/
