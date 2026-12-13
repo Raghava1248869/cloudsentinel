@@ -39,7 +39,7 @@ application. In this sandbox the policy was deliberately left
 unattached, so nothing could actually use it; in a real account, the
 fix is to replace it with a policy that grants only the specific
 actions on the specific resources its owner needs. CloudSentinel
-proposes that scoped replacement as a draft and leaves applying it to
+gives remediation guidance and leaves applying it to
 a human, because getting IAM wrong can lock people out or quietly
 leave a hole.
 
@@ -75,14 +75,18 @@ leave a hole.
   at a time — there is no "fix everything" mode.
 - **Allow-list.** Resources tagged as intentionally public are
   reported as intentional and never touched.
-- **Snapshot, verify, rollback.** Before any change the tool captures
-  the current state, verifies the result afterwards, and can restore
-  the snapshot if verification fails.
-- **Audit log.** Every detection and attempted change is logged.
+- **Snapshot, verify, rollback.** Before any change the tool records
+  the current state in the audit log, verifies the result afterwards,
+  restores the snapshot if verification fails, and can restore it
+  later via `--rollback` — revoking only rules it added itself.
+- **Audit log.** Every attempted change is logged to
+  `./cloudsentinel-audit.jsonl` by default, with the pre-change
+  snapshot recorded before the change; `--rollback` replays it.
+  Detections are reported, not audit-logged.
 - **Least privilege.** The tool runs with a scoped IAM role, not
   AdministratorAccess.
 - **Uncertain means stop.** Anything the tool cannot fully check is
   reported as unknown for human review, never silently passed or
   auto-fixed.
-- **IAM is draft-only.** The tool proposes scoped IAM replacements;
-  humans apply them.
+- **IAM is draft-only.** The tool gives remediation guidance;
+  humans apply IAM fixes.

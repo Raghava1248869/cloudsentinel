@@ -95,3 +95,17 @@ Honest limits of this proof:
 - **One remediation exercised.** Only the S3 fix was applied and
   verified in this run; security-group remediation and rollback are
   covered by offline unit tests, not by this sandbox run.
+
+## Post-proof independent review and fixes
+
+After this run, an independent code/safety review (13 December 2026)
+found a critical security-group rollback defect (a pre-existing
+replacement rule could be revoked by rollback), plus high-severity
+issues with wide-rule remediation, audit-log failure handling,
+CLI rollback, the missing console entry point, and overstated
+audit-logging claims. All were fixed with regression tests; see
+[../CHANGELOG.md](../CHANGELOG.md). The sandbox run above predates
+those fixes and was not re-run; in particular it applied without an
+explicit audit log, which the CLI now defaults on. Security-group
+remediation and rollback remain unit-test-verified, not
+sandbox-verified.
