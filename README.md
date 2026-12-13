@@ -39,6 +39,12 @@ Fresh build started December 2026. All three detectors are implemented
 read-only, with validation/prioritisation/reporting and opt-in
 remediation (snapshot, verify, rollback, audit log) for the S3 and
 security-group controls. 40 offline unit tests pass with fake AWS
-clients; no test needs credentials or network. Next: seed an isolated
-AWS sandbox, run `--check all` for real, and write the 1-page risk
-brief from that output.
+clients; no test needs credentials or network.
+
+Sandbox-validated 13 December 2026: run for real in eu-west-2 against
+three seeded misconfigurations (public S3 bucket, permissive IAM
+policy, security group open on SSH). Dry-run reported 3 actionable of
+8 checked, ranked critical/high, changing nothing; the S3 fix was then
+applied and verified, and all seeded resources were deleted with a
+clean final check. Full record: [docs/sandbox-proof.md](docs/sandbox-proof.md);
+1-page summary: [docs/risk-brief.md](docs/risk-brief.md).
