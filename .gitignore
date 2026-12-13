@@ -1,0 +1,8 @@
+.env
+*.pem
+*.key
+credentials*
+__pycache__/
+.venv/
+*.tfstate*
+gitleaks-*.json
