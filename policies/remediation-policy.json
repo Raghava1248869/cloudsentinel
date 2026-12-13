@@ -1,0 +1,16 @@
+{
+  "Statement": [
+    {
+      "Action": [
+        "s3:PutPublicAccessBlock",
+        "s3:DeletePublicAccessBlock",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupIngress"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "OptInRemediationOnly"
+    }
+  ],
+  "Version": "2012-10-17"
+}
