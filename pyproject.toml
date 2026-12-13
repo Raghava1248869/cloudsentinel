@@ -5,8 +5,11 @@ description = "Safe AWS misconfiguration detection and opt-in remediation"
 requires-python = ">=3.11"
 dependencies = ["boto3"]
 
+[project.scripts]
+cloudsentinel = "cloudsentinel.cli:main"
+
 [project.optional-dependencies]
-dev = ["pytest", "moto[ec2,iam,s3]"]
+dev = ["pytest"]
 
 [build-system]
 requires = ["setuptools"]
